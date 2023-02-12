@@ -7,22 +7,26 @@ Example:
 
 I collected quite some samples, brought them into graphs, compared values with values I read of the display of the Ceta device and came to some conclusions. Unfortunately I didn't yet find all expected information, here comes what I have:
 
-All datagrams are 40 byte long and sent in Hexadecimal, for the ease of displaying it, everything below is in Decimal.
+All datagrams are 40 byte long and sent in Hexadecimal, for the ease of displaying it, everything below is in Decimal. Byte offsets are marked with #
 
-"Bytes 0-8": unknown, seem to be always `210a0a8417001100`
-"Byte 9": 0,1 unknown
-"Byte 10": unknown, seem to be always 1
-("Byte 11"*256+"Byte 12"*256)/10 (long int): 
-("Byte 13"*256+"Byte 14"*256)/10 (long int): Nominal Temperature Water
-("Byte 15"*256+"Byte 16"*256)/10 (long int): Actual Temperature Burner
-Byte 17: duplicate of 16?
-Byte 18: another "high byte" ?
-Byte 19: unknown, always 0
-Byte 20: unknown, always 128 (or 1000000, so it could be bit-coded, still it remains always the same)
-("Byte 21"*256+"Byte 22"*256)/10 (signed long int): Outdoor Temperature
-("Byte 23"*256+"Byte 24"*256)/10 (long int): Nominal Temperature Burner
+* #0...#7: unknown, seem to be always `210a0a8417001100` ? 
+* #8: 0,1 unknown
+* #9: unknown, seem to be always 1
+* (#10*256+#11*256)/10 (long int): 
+* (#12*256+#13*256)/10 (long int): Nominal Temperature Water
+* (#14*256+#15*256)/10 (long int): Actual Temperature Burner
+* #16: duplicate of 15?
+* #17: another "high byte" ?
+* #18: unknown, always 0
+* #19: unknown, always 128 (or 1000000, so it could be bit-coded, still it remains always the same)
+* #20*256+#21*256)/10 (signed long int): Outdoor Temperature
+* #21*256+#22*256)/10 (long int): Nominal Temperature Burner
+* #26...#33: unknown, seem to be always `210a0a8417001100` ?
+* #34: some status 0,1,2
+* #35: always 1
+
+* ("Byte 37"*256+"Byte 38"*256)/10 (long int): Actual Temperature Water
+* ("Byte 39"*256+"Byte 40"*256)/10 (long int): Nominal Temperature Water - duplicate ?
 
 
-
-("Byte 37"*256+"Byte 38"*256)/10 (long int): Actual Temperature Water
-("Byte 39"*256+"Byte 40"*256)/10 (long int): Nominal Temperature Water - duplicate ?
+According to https://github.com/phiresky/ebv-theta-to-mqtt, Bytes 1,2,3 are 
